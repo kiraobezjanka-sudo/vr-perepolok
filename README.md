@@ -4,9 +4,7 @@
 
 ## Играть
 
-[Открыть временное превью Pull Request №1](https://kiraobezjanka-sudo.github.io/vr-perepolok/pr-preview/pr-1/)
-
-Ссылка действует, пока Pull Request открыт. После слияния её заменит постоянный production-адрес.
+[Играть в постоянную версию «VR-переполох»](https://kiraobezjanka-sudo.github.io/vr-perepolok/)
 
 ## Как играть
 

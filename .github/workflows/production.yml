@@ -1,0 +1,49 @@
+name: Production Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить код
+        uses: actions/checkout@v4
+
+      - name: Подготовить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Проверить правила
+        run: npm test
+
+      - name: Собрать игру
+        run: npm run build
+
+      - name: Опубликовать постоянную версию
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach pages origin/gh-pages
+          rsync -a --delete --exclude 'pr-preview/' --exclude '.git' dist/ pages/
+          touch pages/.nojekyll
+          cd pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Production already up to date"
+          else
+            git commit -m "Deploy production from ${GITHUB_SHA}"
+            git push origin HEAD:gh-pages
+          fi
